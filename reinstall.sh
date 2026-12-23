@@ -45,8 +45,8 @@ function ipCheck() {
 }
 
 function GetIp() {
-  MAINIP=$(ip route get 1 | awk -F 'src ' '{print $2}' | awk '{print $1}')
-  GATEWAYIP=$(ip route | grep default | awk '{print $3}')
+  MAINIP=$(ip -4 route get 1 | awk -F 'src ' '{print $2}' | awk '{print $1}')
+  GATEWAYIP=$(ip -4 route | grep default | awk '{print $3}')
   SUBNET=$(ip -o -f inet addr show | awk '/scope global/{sub(/[^.]+\//,"0/",$4);print $4}' | head -1 | awk -F '/' '{print $2}')
   value=$(( 0xffffffff ^ ((1 << (32 - $SUBNET)) - 1) ))
   NETMASK="$(( (value >> 24) & 0xff )).$(( (value >> 16) & 0xff )).$(( (value >> 8) & 0xff )).$(( value & 0xff ))"
@@ -133,7 +133,7 @@ function Start() {
   show_header
   
   isCN='0'
-  geoip=$(wget --no-check-certificate -qO- https://api.myip.com | grep "\"country\":\"China\"")
+  geoip=$(wget -4 --no-check-certificate -qO- https://api.myip.com | grep "\"country\":\"China\"")
   if [[ "$geoip" != "" ]];then
     isCN='1'
   fi
@@ -153,9 +153,9 @@ function Start() {
   fi
 
   if [[ "$isCN" == '1' ]]; then
-   wget --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
+   wget -4 --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
   else 
-   wget --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
+   wget -4 --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
   fi
 
   DMIRROR=''
