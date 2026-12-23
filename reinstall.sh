@@ -133,7 +133,7 @@ function Start() {
   show_header
   
   isCN='0'
-  geoip=$(wget --no-check-certificate -qO- https://api.myip.com | grep "\"country\":\"China\"")
+  geoip=$(wget -4 --no-check-certificate -qO- https://api.myip.com | grep "\"country\":\"China\"")
   if [[ "$geoip" != "" ]];then
     isCN='1'
   fi
@@ -153,9 +153,9 @@ function Start() {
   fi
 
   if [[ "$isCN" == '1' ]]; then
-   wget --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
+   wget -4 --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
   else 
-   wget --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
+   wget -4 --no-check-certificate -qO /tmp/Core_Install.sh 'https://raw.githubusercontent.com/xiihaiqal/Reinstall/refs/heads/master/Core_Install.sh' && chmod a+x /tmp/Core_Install.sh
   fi
 
   DMIRROR=''
